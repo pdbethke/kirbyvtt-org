@@ -1,0 +1,38 @@
+---
+// SPDX-License-Identifier: LicenseRef-PolyForm-Noncommercial-1.0.0
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import '../../styles/site.css';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import CharacterWriteup from '../../components/CharacterWriteup.astro';
+
+const sheet = JSON.parse(readFileSync(join(process.cwd(), 'public', 'data', 'characters',
+  'the-specialist.sheet.json'), 'utf8'));
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>The Specialist — Kirby</title>
+    <meta name="description" content="The Specialist, a 250-point HERO System 6E super-soldier built with Kirby's character workshop: every cost priced by the engine." />
+  </head>
+  <body>
+    <SiteHeader />
+    <main>
+      <article class="fightlog">
+        <h1>The Specialist</h1>
+        <p>
+          A super-soldier mercenary, the only survivor of the program that made him, paid to kill
+          everyone on the lot. Built for <a href="/mobius-box/the-specialist/">the O.K. Corral
+          three-way fight</a> with Kirby's character workshop: the author chose every purchase by
+          name, and the cost engine priced each one and judged the whole build. HERO System 6th
+          Edition, Superheroic template.
+        </p>
+        <CharacterWriteup sheet={sheet} download="/data/characters/TheSpecialist.hdc" />
+      </article>
+    </main>
+    <SiteFooter />
+  </body>
+</html>

@@ -90,7 +90,11 @@ test('only allow-listed external network requests happen across the site', async
   // request fired at page-load time — which is what an unwanted external
   // load looks like — without waiting on Turnstile's legitimate, endless
   // background traffic.
-  for (const route of builtRoutes()) {
+  // A second per route, so the budget grows with the site: the fixed 30s
+  // default ran out the day the site passed about 28 pages (2026-11-30).
+  const routes = builtRoutes();
+  test.setTimeout(routes.length * 2000 + 15000);
+  for (const route of routes) {
     await page.goto(route, { waitUntil: 'load' });
     await page.waitForTimeout(1000);
   }

@@ -272,7 +272,7 @@ main > article blockquote {
 main > article table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
 main > article > table { margin: 1.5rem 0; }
 main > article > table th, main > article > table td { text-align: left; vertical-align: top; padding: 0.35rem 0.75rem 0.35rem 0; border-bottom: 1px solid var(--rule); }
-main > article > table td:not(:first-child), main > article > table th:not(:first-child) { white-space: nowrap; }
+main > article > table th:first-child, main > article > table td:first-child { width: 24%; }
 .chart table { margin-top: 0.5rem; font-size: 0.85rem; }
 .chart th, .chart td { text-align: left; padding: 0.2rem 0.6rem 0.2rem 0; border-bottom: 1px solid var(--rule); }
 .chart .dot-earps { fill: var(--series-after); stroke: var(--paper); stroke-width: 1.5; }
@@ -293,3 +293,14 @@ main > article > table td:not(:first-child), main > article > table th:not(:firs
 .fightlog li .dice { display: block; font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted); }
 .fightlog li .reason { display: block; font-style: italic; color: var(--ink-muted); font-size: 0.9rem; }
 .fightlog .quiet { font-size: 0.85rem; color: var(--ink-muted); }
+
+/* ---- character write-ups (`CharacterWriteup`) ------------------------- */
+.writeup h2 { margin-bottom: 0.2rem; }
+.writeup h3 { font-size: 1rem; margin: 1.5rem 0 0.4rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); }
+.writeup .scroll { overflow-x: auto; }
+.writeup table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+.writeup th, .writeup td { text-align: left; vertical-align: top; padding: 0.25rem 0.7rem 0.25rem 0; border-bottom: 1px solid var(--rule); }
+.writeup th { color: var(--ink-muted); font-weight: 600; font-size: 0.8rem; }
+.writeup .num { text-align: right; padding-right: 0.9rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.writeup tfoot td { font-weight: 600; border-bottom: 0; }
+.writeup .quiet { color: var(--ink-muted); }

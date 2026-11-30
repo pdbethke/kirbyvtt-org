@@ -1,0 +1,21 @@
+run,fight,winner,seconds,shots_at_him,hits_on_him,body_into_him,stun_into_him,earps_cowboys_shots,truce
+400pt-history-goals,0,specialist,10,2,1,0,2,5,offered:cowboys+specialistx1
+400pt-history-goals,1,truce,7,0,0,0,0,6,accepted:earps+specialistx3 | offered:earps+specialistx1
+400pt-history-goals,2,specialist,11,2,1,0,5,2,offered:cowboys+specialistx1
+400pt-history-goals,3,truce,5,0,0,0,0,4,accepted:cowboys+specialistx2 | accepted:earps+specialistx1 | offered:cowboys+specialistx1 | offered:earps+specialistx1
+400pt-history-goals,4,truce,11,1,0,0,0,6,accepted:cowboys+earpsx3 | accepted:earps+specialistx2 | offered:cowboys+earpsx1 | offered:cowboys+specialistx1 | offered:earps+specialistx1
+250pt-history-goals,0,truce,13,2,1,0,8,6,accepted:cowboys+earpsx1 | accepted:earps+specialistx3 | offered:cowboys+earpsx1 | offered:earps+specialistx1
+250pt-history-goals,1,truce,6,2,1,0,0,5,accepted:earps+specialistx2 | offered:earps+specialistx1
+250pt-history-goals,2,truce,11,0,0,0,4,7,accepted:cowboys+earpsx3 | accepted:earps+specialistx3 | offered:cowboys+earpsx2 | offered:cowboys+specialistx1 | offered:earps+specialistx1
+250pt-history-goals,3,specialist,11,1,0,0,0,3,accepted:cowboys+earpsx1 | offered:cowboys+earpsx1 | offered:cowboys+specialistx1
+250pt-history-goals,4,truce,4,0,0,0,0,4,accepted:earps+specialistx4 | offered:cowboys+earpsx1 | offered:earps+specialistx1
+250pt-earps-hunt-him,0,earps,10,5,4,2,37,10,
+250pt-earps-hunt-him,1,specialist,13,4,0,0,0,2,
+250pt-earps-hunt-him,2,specialist,16,8,2,1,2,2,offered:cowboys+earpsx1
+250pt-earps-hunt-him,3,specialist,13,7,3,0,6,0,
+250pt-earps-hunt-him,4,specialist,16,9,1,0,0,1,
+250pt-both-know,0,earps,16,13,7,0,65,10,accepted:cowboys+earpsx4 | broken:cowboys+earpsx1 | offered:cowboys+earpsx1
+250pt-both-know,1,specialist,11,5,2,0,0,0,
+250pt-both-know,2,specialist,16,9,3,0,27,0,offered:cowboys+earpsx1
+250pt-both-know,3,specialist,18,8,2,0,7,0,offered:cowboys+earpsx1
+250pt-both-know,4,specialist,16,5,0,0,0,0,

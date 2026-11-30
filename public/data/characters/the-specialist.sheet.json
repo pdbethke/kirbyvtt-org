@@ -1,0 +1,548 @@
+{
+  "identity": {
+    "name": "The Specialist",
+    "alternate_identities": "",
+    "player_name": "",
+    "campaign_name": "",
+    "genre": "",
+    "gm": "",
+    "hair_color": "",
+    "eye_color": "",
+    "height": 0.0,
+    "weight": 0.0
+  },
+  "characteristics": [
+    {
+      "xmlid": "STR",
+      "name": "STR",
+      "value": 20.0,
+      "base": 10.0,
+      "cost": 10.0,
+      "active_cost": 10.0,
+      "total": "20",
+      "roll": "13-",
+      "notes": "HTH Damage 4d6  END [2]"
+    },
+    {
+      "xmlid": "DEX",
+      "name": "DEX",
+      "value": 23.0,
+      "base": 10.0,
+      "cost": 26.0,
+      "active_cost": 26.0,
+      "total": "23",
+      "roll": "14-",
+      "notes": ""
+    },
+    {
+      "xmlid": "CON",
+      "name": "CON",
+      "value": 23.0,
+      "base": 10.0,
+      "cost": 13.0,
+      "active_cost": 13.0,
+      "total": "23",
+      "roll": "14-",
+      "notes": ""
+    },
+    {
+      "xmlid": "INT",
+      "name": "INT",
+      "value": 15.0,
+      "base": 10.0,
+      "cost": 5.0,
+      "active_cost": 5.0,
+      "total": "15",
+      "roll": "12-",
+      "notes": ""
+    },
+    {
+      "xmlid": "EGO",
+      "name": "EGO",
+      "value": 12.0,
+      "base": 10.0,
+      "cost": 2.0,
+      "active_cost": 2.0,
+      "total": "12",
+      "roll": "11-",
+      "notes": ""
+    },
+    {
+      "xmlid": "PRE",
+      "name": "PRE",
+      "value": 15.0,
+      "base": 10.0,
+      "cost": 5.0,
+      "active_cost": 5.0,
+      "total": "15",
+      "roll": "12-",
+      "notes": ""
+    },
+    {
+      "xmlid": "OCV",
+      "name": "OCV",
+      "value": 7.0,
+      "base": 3.0,
+      "cost": 20.0,
+      "active_cost": 20.0,
+      "total": "7",
+      "roll": "10-",
+      "notes": ""
+    },
+    {
+      "xmlid": "DCV",
+      "name": "DCV",
+      "value": 8.0,
+      "base": 3.0,
+      "cost": 25.0,
+      "active_cost": 25.0,
+      "total": "8",
+      "roll": "11-",
+      "notes": ""
+    },
+    {
+      "xmlid": "OMCV",
+      "name": "OMCV",
+      "value": 3.0,
+      "base": 3.0,
+      "cost": 0.0,
+      "active_cost": 0.0,
+      "total": "3",
+      "roll": "",
+      "notes": ""
+    },
+    {
+      "xmlid": "DMCV",
+      "name": "DMCV",
+      "value": 3.0,
+      "base": 3.0,
+      "cost": 0.0,
+      "active_cost": 0.0,
+      "total": "3",
+      "roll": "",
+      "notes": ""
+    },
+    {
+      "xmlid": "SPD",
+      "name": "SPD",
+      "value": 5.0,
+      "base": 2.0,
+      "cost": 30.0,
+      "active_cost": 30.0,
+      "total": "5",
+      "roll": "",
+      "notes": "Phases:  3, 5, 8, 10, 12"
+    },
+    {
+      "xmlid": "PD",
+      "name": "PD",
+      "value": 10.0,
+      "base": 2.0,
+      "cost": 8.0,
+      "active_cost": 8.0,
+      "total": "10",
+      "roll": "",
+      "notes": "10/18 PD (0/8 rPD)"
+    },
+    {
+      "xmlid": "ED",
+      "name": "ED",
+      "value": 8.0,
+      "base": 2.0,
+      "cost": 6.0,
+      "active_cost": 6.0,
+      "total": "8",
+      "roll": "",
+      "notes": "8/14 ED (0/6 rED)"
+    },
+    {
+      "xmlid": "REC",
+      "name": "REC",
+      "value": 8.0,
+      "base": 4.0,
+      "cost": 4.0,
+      "active_cost": 4.0,
+      "total": "8",
+      "roll": "11-",
+      "notes": ""
+    },
+    {
+      "xmlid": "END",
+      "name": "END",
+      "value": 30.0,
+      "base": 20.0,
+      "cost": 2.0,
+      "active_cost": 2.0,
+      "total": "30",
+      "roll": "15-",
+      "notes": ""
+    },
+    {
+      "xmlid": "BODY",
+      "name": "BODY",
+      "value": 13.0,
+      "base": 10.0,
+      "cost": 3.0,
+      "active_cost": 3.0,
+      "total": "13",
+      "roll": "",
+      "notes": ""
+    },
+    {
+      "xmlid": "STUN",
+      "name": "STUN",
+      "value": 35.0,
+      "base": 20.0,
+      "cost": 7.5,
+      "active_cost": 7.5,
+      "total": "35",
+      "roll": "16-",
+      "notes": ""
+    },
+    {
+      "xmlid": "RUNNING",
+      "name": "Running",
+      "value": 16.0,
+      "base": 12.0,
+      "cost": 4.0,
+      "active_cost": 4.0,
+      "total": "16",
+      "roll": "",
+      "notes": ""
+    },
+    {
+      "xmlid": "SWIMMING",
+      "name": "Swimming",
+      "value": 4.0,
+      "base": 4.0,
+      "cost": 0.0,
+      "active_cost": 0.0,
+      "total": "4",
+      "roll": "",
+      "notes": ""
+    },
+    {
+      "xmlid": "LEAPING",
+      "name": "Leaping",
+      "value": 4.0,
+      "base": 4.0,
+      "cost": 0.0,
+      "active_cost": 0.0,
+      "total": "4",
+      "roll": "10-",
+      "notes": "4m forward, 2m upward"
+    }
+  ],
+  "sections": [
+    {
+      "name": "skills",
+      "entries": [
+        {
+          "id": "26",
+          "name": "Specialist's Eye",
+          "alias": "Combat Skill Levels",
+          "xmlid": "COMBAT_LEVELS",
+          "display": "<i>Specialist's Eye:</i>  +2 with All Attacks",
+          "cost": 20.0,
+          "cost_before_framework": 20.0,
+          "active_cost": 20.0,
+          "end": 0.0,
+          "parent_id": ""
+        },
+        {
+          "id": "27",
+          "name": "Tactics",
+          "alias": "Tactics",
+          "xmlid": "TACTICS",
+          "display": "<i>Tactics:</i>  Tactics 14-",
+          "cost": 4.0,
+          "cost_before_framework": 4.0,
+          "active_cost": 4.0,
+          "end": 0.0,
+          "parent_id": ""
+        },
+        {
+          "id": "28",
+          "name": "Fast Draw",
+          "alias": "Fast Draw",
+          "xmlid": "FAST_DRAW",
+          "display": "<i>Fast Draw:</i>  Fast Draw:  Small Arms and Blades 16-",
+          "cost": 4.0,
+          "cost_before_framework": 4.0,
+          "active_cost": 4.0,
+          "end": 0.0,
+          "parent_id": ""
+        },
+        {
+          "id": "29",
+          "name": "Stealth",
+          "alias": "Stealth",
+          "xmlid": "STEALTH",
+          "display": "<i>Stealth:</i>  Stealth 17-",
+          "cost": 6.0,
+          "cost_before_framework": 6.0,
+          "active_cost": 6.0,
+          "end": 0.0,
+          "parent_id": ""
+        },
+        {
+          "id": "30",
+          "name": "Two-Weapon Fighting (Pistols)",
+          "alias": "Two-Weapon Fighting (Ranged)",
+          "xmlid": "TWO_WEAPON_FIGHTING_RANGED",
+          "display": "<i>Two-Weapon Fighting (Pistols):</i>  Two-Weapon Fighting (Ranged) ",
+          "cost": 1.0,
+          "cost_before_framework": 1.0,
+          "active_cost": 0.0,
+          "end": 0.0,
+          "parent_id": ""
+        },
+        {
+          "id": "31",
+          "name": "Rapid Attack (Ranged)",
+          "alias": "Rapid Attack (Ranged)",
+          "xmlid": "RAPID_ATTACK_RANGED",
+          "display": "<i>Rapid Attack (Ranged):</i>  Rapid Attack (Ranged) ",
+          "cost": 1.0,
+          "cost_before_framework": 1.0,
+          "active_cost": 0.0,
+          "end": 0.0,
+          "parent_id": ""
+        },
+        {
+          "id": "32",
+          "name": "Acrobatics",
+          "alias": "Acrobatics",
+          "xmlid": "ACROBATICS",
+          "display": "<i>Acrobatics:</i>  Acrobatics 14-",
+          "cost": 1.0,
+          "cost_before_framework": 1.0,
+          "active_cost": 1.0,
+          "end": 0.0,
+          "parent_id": ""
+        },
+        {
+          "id": "33",
+          "name": "Breakfall",
+          "alias": "Breakfall",
+          "xmlid": "BREAKFALL",
+          "display": "<i>Breakfall:</i>  Breakfall 14-",
+          "cost": 1.0,
+          "cost_before_framework": 1.0,
+          "active_cost": 1.0,
+          "end": 0.0,
+          "parent_id": ""
+        },
+        {
+          "id": "34",
+          "name": "Weapon Familiarity",
+          "alias": "Weapon Familiarity",
+          "xmlid": "WEAPON_FAMILIARITY",
+          "display": "Weapon Familiarity",
+          "cost": 4.0,
+          "cost_before_framework": 4.0,
+          "active_cost": 4.0,
+          "end": 0.0,
+          "parent_id": ""
+        }
+      ]
+    },
+    {
+      "name": "perks",
+      "entries": []
+    },
+    {
+      "name": "talents",
+      "entries": [
+        {
+          "id": "35",
+          "name": "Danger Sense",
+          "alias": "Danger Sense",
+          "xmlid": "DANGER_SENSE",
+          "display": "<i>Danger Sense:</i>  Danger Sense (, ) 12-",
+          "cost": 15.0,
+          "cost_before_framework": 15.0,
+          "active_cost": 15.0,
+          "end": 0.0,
+          "parent_id": ""
+        },
+        {
+          "id": "36",
+          "name": "Lightning Reflexes",
+          "alias": "Lightning Reflexes",
+          "xmlid": "LIGHTNING_REFLEXES_ALL",
+          "display": "<i>Lightning Reflexes:</i>  Lightning Reflexes (+2 DEX to act first with All Actions)",
+          "cost": 2.0,
+          "cost_before_framework": 2.0,
+          "active_cost": 2.0,
+          "end": 0.0,
+          "parent_id": ""
+        },
+        {
+          "id": "37",
+          "name": "Deadly Blow: HKA with the Sabre",
+          "alias": "",
+          "xmlid": "DEADLYBLOW",
+          "display": "<i>Deadly Blow: HKA with the Sabre:</i>   ([very limited circumstances])",
+          "cost": 12.0,
+          "cost_before_framework": 12.0,
+          "active_cost": 12.0,
+          "end": 0.0,
+          "parent_id": ""
+        }
+      ]
+    },
+    {
+      "name": "powers",
+      "entries": [
+        {
+          "id": "21",
+          "name": "Augmented Healing",
+          "alias": "Regeneration",
+          "xmlid": "REGENERATION",
+          "display": "<i>Augmented Healing:</i>  Regeneration (1 BODY per Turn)",
+          "cost": 16.0,
+          "cost_before_framework": 16.0,
+          "active_cost": 16.0,
+          "end": 0.0,
+          "parent_id": ""
+        },
+        {
+          "id": "22",
+          "name": "Ballistic-Weave Bodysuit",
+          "alias": "Resistant Protection",
+          "xmlid": "FORCEFIELD",
+          "display": "<i>Ballistic-Weave Bodysuit:</i>  Resistant Protection (8 PD/6 ED); OIF (; -1/2)",
+          "cost": 14.0,
+          "cost_before_framework": 14.0,
+          "active_cost": 21.0,
+          "end": 0.0,
+          "parent_id": ""
+        },
+        {
+          "id": "23",
+          "name": "Monofilament Sabre",
+          "alias": "Killing Attack - Hand-To-Hand",
+          "xmlid": "HKA",
+          "display": "<i>Monofilament Sabre:</i>  Killing Attack - Hand-To-Hand 1 1/2d6 (3d6 w/STR); OAF (; -1)",
+          "cost": 12.0,
+          "cost_before_framework": 12.0,
+          "active_cost": 25.0,
+          "end": 2.0,
+          "parent_id": ""
+        },
+        {
+          "id": "24",
+          "name": "Paired Heavy Pistols",
+          "alias": "Killing Attack - Ranged",
+          "xmlid": "RKA",
+          "display": "<i>Paired Heavy Pistols:</i>  Killing Attack - Ranged 1 1/2d6,  (5 shots; +1/2); OAF (; -1), 16 (-0)",
+          "cost": 18.0,
+          "cost_before_framework": 18.0,
+          "active_cost": 37.0,
+          "end": 0.0,
+          "parent_id": ""
+        },
+        {
+          "id": "25",
+          "name": "Compact Battle Rifle",
+          "alias": "Killing Attack - Ranged",
+          "xmlid": "RKA",
+          "display": "<i>Compact Battle Rifle:</i>  Killing Attack - Ranged 2d6; OAF (; -1), 12 (-1/4)",
+          "cost": 13.0,
+          "cost_before_framework": 13.0,
+          "active_cost": 30.0,
+          "end": 0.0,
+          "parent_id": ""
+        }
+      ]
+    },
+    {
+      "name": "equipment",
+      "entries": []
+    },
+    {
+      "name": "martial_arts",
+      "entries": []
+    },
+    {
+      "name": "complications",
+      "entries": [
+        {
+          "id": "38",
+          "name": "Hunted: the Program That Made Him",
+          "alias": "Hunted",
+          "xmlid": "HUNTED",
+          "display": "Hunted:  the Program That Made Him",
+          "cost": 20.0,
+          "cost_before_framework": 20.0,
+          "active_cost": 20.0,
+          "end": 0.0,
+          "parent_id": ""
+        },
+        {
+          "id": "39",
+          "name": "A Contract Is a Contract",
+          "alias": "Psychological Complication",
+          "xmlid": "PSYCHOLOGICALLIMITATION",
+          "display": "Psychological Complication:  Always completes a contract he has accepted",
+          "cost": 20.0,
+          "cost_before_framework": 20.0,
+          "active_cost": 20.0,
+          "end": 0.0,
+          "parent_id": ""
+        },
+        {
+          "id": "40",
+          "name": "Professional: Never Works for Free",
+          "alias": "Psychological Complication",
+          "xmlid": "PSYCHOLOGICALLIMITATION",
+          "display": "Psychological Complication:  Never kills without being paid",
+          "cost": 15.0,
+          "cost_before_framework": 15.0,
+          "active_cost": 15.0,
+          "end": 0.0,
+          "parent_id": ""
+        },
+        {
+          "id": "41",
+          "name": "The Deadliest Mercenary Alive",
+          "alias": "Negative Reputation",
+          "xmlid": "REPUTATION",
+          "display": "Negative Reputation:  the deadliest mercenary alive (Extreme)",
+          "cost": 15.0,
+          "cost_before_framework": 15.0,
+          "active_cost": 15.0,
+          "end": 0.0,
+          "parent_id": ""
+        }
+      ]
+    }
+  ],
+  "prose": {
+    "background": "",
+    "personality": "",
+    "quote": "",
+    "tactics": "",
+    "campaign_use": "",
+    "appearance": "",
+    "notes": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  "totals": {
+    "total_points": 314.5,
+    "available_points": 5.5,
+    "base_points": 250.0,
+    "complication_points": 75.0,
+    "experience": 0.0,
+    "complications_taken": 70.0,
+    "complications_shortfall": 5.0,
+    "spendable_points": 245.0,
+    "points_unspent": -69.5
+  }
+}

@@ -1,0 +1,121 @@
+---
+// SPDX-License-Identifier: LicenseRef-PolyForm-Noncommercial-1.0.0
+// A character write-up in the classic HERO layout, rendered from kirby-sheet's
+// JSON (`kirby-sheet CHAR.hdc --json`): characteristics with value, cost and
+// roll; each section with its Real cost (and END for powers); complications;
+// the totals. Only for characters we own: the sheet is the character's own
+// numbers and words, never a book's.
+//
+// The totals are computed here from the sheet's own costs, against the base
+// points plus the complications taken (at most what the build allows). The
+// sheet's own unspent line is not used: it reports -69.5 for a build the cost
+// engine says has 5.5 left (a kirby-sheet defect, 2026-11-30).
+
+interface Characteristic { name: string; value: number; cost: number; roll: string; notes: string }
+interface Entry { name: string; display: string; cost: number; active_cost: number; end: number }
+interface Section { name: string; entries: Entry[] }
+interface Sheet {
+  identity: { name: string };
+  characteristics: Characteristic[];
+  sections: Section[];
+  totals: { base_points: number; complication_points: number; complications_taken: number };
+}
+interface Props { sheet: Sheet; download?: string }
+const { sheet, download } = Astro.props;
+
+const TITLES: Record<string, string> = {
+  powers: 'Powers', skills: 'Skills', perks: 'Perks', talents: 'Talents',
+  martial_arts: 'Martial Arts', equipment: 'Equipment', complications: 'Complications',
+};
+const ORDER = ['powers', 'martial_arts', 'skills', 'perks', 'talents', 'equipment'];
+const section = (name: string) => sheet.sections.find((s) => s.name === name)?.entries ?? [];
+const pts = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
+const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
+
+// The sheet's display strings mark the purchase's own name in <i>…</i> and
+// carry no other markup. Split them so the name renders as emphasis without
+// trusting the string as HTML.
+function parts(display: string): { text: string; em: boolean }[] {
+  const out: { text: string; em: boolean }[] = [];
+  const re = /<i>(.*?)<\/i>/g;
+  let last = 0;
+  for (const m of display.matchAll(re)) {
+    if (m.index! > last) out.push({ text: display.slice(last, m.index), em: false });
+    out.push({ text: m[1], em: true });
+    last = m.index! + m[0].length;
+  }
+  if (last < display.length) out.push({ text: display.slice(last), em: false });
+  return out.map((p) => ({ ...p, text: p.text.replace(/<[^>]*>/g, '') }));
+}
+// A complication's display is its text; the name leads it when the display
+// does not already say it.
+const line = (e: Entry) => (e.display ? parts(e.display) : [{ text: e.name, em: true }]);
+
+const charCost = sum(sheet.characteristics.map((c) => c.cost));
+const costs = Object.fromEntries(ORDER.map((n) => [n, sum(section(n).map((e) => e.cost))]));
+const spent = charCost + sum(Object.values(costs));
+const complications = section('complications');
+const taken = Math.min(sheet.totals.complications_taken, sheet.totals.complication_points);
+const budget = sheet.totals.base_points + taken;
+---
+<section class="writeup">
+  <header>
+    <h2>{sheet.identity.name}</h2>
+    <p class="quiet">
+      {pts(spent)} points spent of {pts(budget)} ({pts(sheet.totals.base_points)} base +
+      {' '}{pts(taken)} in Complications){download && <>{' · '}<a href={download}>download the .hdc</a></>}
+    </p>
+  </header>
+
+  <h3>Characteristics</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Val</th><th>Char</th><th class="num">Cost</th><th>Roll</th><th>Notes</th></tr></thead>
+      <tbody>
+        {sheet.characteristics.map((c) => (
+          <tr><td>{pts(c.value)}</td><td>{c.name}</td><td class="num">{pts(c.cost)}</td><td>{c.roll}</td><td>{c.notes}</td></tr>
+        ))}
+      </tbody>
+      <tfoot><tr><td></td><td>Total</td><td class="num">{pts(charCost)}</td><td></td><td></td></tr></tfoot>
+    </table>
+  </div>
+
+  {ORDER.filter((n) => section(n).length).map((n) => (
+    <>
+      <h3>{TITLES[n]}</h3>
+      <div class="scroll">
+        <table>
+          <thead><tr><th class="num">Cost</th><th>{TITLES[n]}</th>{n === 'powers' && <th class="num">END</th>}</tr></thead>
+          <tbody>
+            {section(n).map((e) => (
+              <tr>
+                <td class="num">{pts(e.cost)}</td>
+                <td>{line(e).map((p) => (p.em ? <em>{p.text}</em> : p.text))}
+                  {e.active_cost !== e.cost && <span class="quiet"> ({pts(e.active_cost)} Active)</span>}</td>
+                {n === 'powers' && <td class="num">{e.end ? pts(e.end) : '0'}</td>}
+              </tr>
+            ))}
+          </tbody>
+          <tfoot><tr><td class="num">{pts(costs[n])}</td><td>Total {TITLES[n]}</td>{n === 'powers' && <td></td>}</tr></tfoot>
+        </table>
+      </div>
+    </>
+  ))}
+
+  {complications.length > 0 && (
+    <>
+      <h3>Complications</h3>
+      <div class="scroll">
+        <table>
+          <thead><tr><th class="num">Pts</th><th>Complication</th></tr></thead>
+          <tbody>
+            {complications.map((e) => (
+              <tr><td class="num">{pts(e.cost)}</td><td>{line(e).map((p) => (p.em ? <em>{p.text}</em> : p.text))}</td></tr>
+            ))}
+          </tbody>
+          <tfoot><tr><td class="num">{pts(sum(complications.map((e) => e.cost)))}</td><td>Total Complications</td></tr></tfoot>
+        </table>
+      </div>
+    </>
+  )}
+</section>

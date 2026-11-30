@@ -1,0 +1,125 @@
+---
+title: "The Specialist"
+description: "We built our own villain with Kirby's character workshop: a 250-point super-soldier paid to kill everyone at the O.K. Corral. Building him found five defects, and fighting him showed that what a side is trying to do decides whether it makes peace, more than any rule does."
+pubDate: 2026-11-30
+draft: false
+---
+import { readFileSync } from 'node:fs';
+import CharacterWriteup from '../../components/CharacterWriteup.astro';
+
+export const sheet = JSON.parse(readFileSync('public/data/characters/the-specialist.sheet.json', 'utf8'));
+
+{/* SPDX-License-Identifier: LicenseRef-PolyForm-Noncommercial-1.0.0 */}
+
+In [the last post](/mobius-box/a-truce-at-the-corral/) a villain from one of the published
+Champions books walked onto the O.K. Corral lot, and I couldn't name him or show his build,
+because he isn't mine. So we built our own. I asked for one like him, genre-wise
+"something like Slade Wilson", and named him The Specialist: a super-soldier mercenary, the only
+survivor of the program that made him, who carries a sabre, a pair of heavy pistols and a rifle,
+and heals faster than he should.
+
+## Built with the workshop
+
+Kirby's character workshop is the part of the cost engine that builds characters instead of just
+costing them. The rule is that the author never writes a number. The author (here, Claude) chooses
+every purchase by its name in the HERO Designer template: "a Killing Attack, 1½d6, Autofire, an
+Obvious Accessible Focus". The engine refuses anything the template doesn't have, prices every
+piece, and judges the whole build against a power level I state: points, Active Points per
+power, Damage Classes, SPD, defenses. If the build is over any of those, it isn't sound and it
+doesn't ship.
+
+The first version was 400 points, and he couldn't be hurt. His armor stopped more than any Colt
+can roll. So I knocked him down to a 250-point super-soldier, which is much more interesting:
+DEX 23 and SPD 5, the classic Champions sweet spot, and 8 resistant PD, which a good revolver hit
+can get through. It's 6th Edition, so nothing is figured: every CV, every point of SPD and PD was
+bought on its own. Here he is, exactly as the engine priced him:
+
+<CharacterWriteup sheet={sheet} download="/data/characters/TheSpecialist.hdc" />
+
+The `.hdc` opens in HERO Designer.
+
+## What building him found
+
+One character, built end to end, turned up five real defects. That's the best argument for
+building characters with the engine instead of guessing at them:
+
+- **Armor had no way to say what it covers.** 6E1 p.277 says you specify which defenses your
+  Resistant Protection gives when you buy it. The workshop couldn't say it. Now it has to.
+- **Complications were priced wrong.** A Common, Total Psychological Complication came out at
+  5 points. The book says 20 (6E1 p.428 even lists "coward (common, total): 20 points"). The
+  workshop wrote which option it chose but not what the option costs. Now it does, and it
+  refuses a purchase that leaves out a choice the template requires.
+- **Nothing said what stops a gun.** An attack's "Vs." (PD or ED) is part of the purchase, and the
+  workshop never wrote it.
+- **The fight engine guessed ED for every ranged killing attack.** This one was bigger than The
+  Specialist. HERO Designer saves the PD/ED choice, and 117 of the corral's 121 revolvers and
+  rifles say PD, but combat ignored it and guessed ED for every one. Wyatt has PD 5 and ED 3,
+  so every gun hit at the corral has been taking 2 points too little off its STUN. BODY wasn't
+  affected, since nobody there has resistant defenses, so who lived and who died in the earlier
+  posts stands. The first two columns of the table below ran before the fix, so they were a
+  little bloodier on STUN than they should have been; the third ran after it.
+- **The rule-based tactics would break a truce.** More on truces below.
+
+A few things are still open, and you can see them on the sheet: the names of options like
+Autofire and Charges, and the details in a Complication's parentheses, don't make it through the
+build format yet. Two skills price at 0 Active Points. Running bought as a power doesn't add to
+his movement.
+
+## The fights
+
+The setup is the one from the last post: the O.K. Corral lot, the Earps, the Cowboys, and The
+Specialist on a side of his own. A truce can be called by anyone as free speech, each man accepts
+for himself, and a truce can be broken by shooting a partner, which ends it for everyone. Opus 5.5
+chooses for every man, and in every one of these runs every choice was the model's own.
+
+The rules stayed the same across these runs. What changed was what each side is trying to do,
+which is the line on each man's page that says "What your side is trying to do".
+
+| Five fights each | Earps want to arrest the Cowboys | Earps want to stop him; he wants everyone dead | Both sides know he's there to kill them |
+|---|---|---|---|
+| Who won | ended at truce 4 times, he won 1 | he won 4, the Earps 1 | he won 4, the Earps 1 |
+| Shots at him | 5 | 33 | 40 |
+| Earps and Cowboys shooting each other | 25 shots | 15 | 10, all in one fight |
+| Truces | he offered the Earps one 4 times; they took it every time | none from him | the Cowboys offered the Earps one 3 times; Frank McLaury's was taken |
+
+When the Earps were only there to arrest the Cowboys, The Specialist did what a smart mercenary
+would do. In the first second he offered the Earps a truce ("Nine men all count me as an enemy,
+so a free Zero Phase truce with the lawmen could take four armed shooters out of the fight"), and
+the Earps took it every time, because it got "the best-armed gunman on the lot" out of their way
+while they dealt with the Cowboys.
+
+When his own page said he was paid to kill everyone, he stopped offering. He never made a deal,
+not even a fake one, and opened by putting an autofire burst into Doc.
+
+When both sides knew why he was there, the Earps and the Cowboys stopped shooting each other. In
+four of the five fights neither side fired a single shot at the other. Every shot went at him.
+He still won those four. He's faster than all of them, and in those five fights not one bullet
+got any BODY through his armor.
+
+The fifth fight is the one I wanted to see. Four seconds in, Frank McLaury called a truce to the
+Earps:
+
+> "The hired killer is the real threat, so calling a truce to the Earps costs no time and, if
+> they accept, removes four guns pointed at me before I draw my Colt."
+
+Morgan, Virgil, Doc and Billy Clanton all took it. Billy: "Our real enemy is the hired killer."
+Together they put 65 STUN into The Specialist and knocked him out by the eighth second. One
+second later, with him on the ground, Virgil walked over to Frank and hit him:
+
+> "The Specialist is no longer on the field. Virgil is duty-bound to disarm and arrest the
+> Cowboys rather than kill them, so closing the 2m to Frank McLaury and striking him with his
+> fists is a non-lethal way to start subduing him."
+
+That broke the truce for everyone, and the Earps finished the Cowboys. An alliance of
+convenience lasted exactly as long as the convenience did.
+
+## What I take from it
+
+The rules have to make these things possible. Before this month the engine had no way for two
+sides to stop being enemies, and no way to break a truce once they had. But the rules don't
+decide whether anyone uses them. What decides that is the one line saying what each side is
+trying to do. With that line written one way, the lawmen make a deal with a hired killer. Written
+another way, the lawmen and the Cowboys put down their feud long enough to take him down, then
+pick it right back up.
+
+That's how it works at a real table, too.
