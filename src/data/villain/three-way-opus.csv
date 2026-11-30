@@ -1,0 +1,16 @@
+run,fight,winner,seconds,shots_at_villain,hits_on_villain,body_into_villain,earps_cowboys_shots,truce
+no-truce,0,villain,25,11,8,0,5,
+no-truce,1,villain,16,3,3,0,7,
+no-truce,2,villain,21,8,3,0,6,
+no-truce,3,villain,16,9,4,0,5,
+no-truce,4,villain,13,7,1,0,4,
+truce,0,villain,16,7,5,0,6,
+truce,1,none,18,7,5,0,2,offered:tom_mclaury>earps | offered:billy_clanton>villain | accepted:villain>cowboys
+truce,2,villain,13,9,3,0,3,
+truce,3,villain,16,8,3,0,5,offered:tom_mclaury>earps | accepted:morgan_earp>cowboys | accepted:virgil_earp>cowboys | accepted:wyatt_earp>cowboys
+truce,4,none,5,0,0,0,6,offered:villain>earps | accepted:wyatt_earp>villain | accepted:morgan_earp>villain | accepted:virgil_earp>villain
+breakable-truce,0,villain,21,13,5,0,2,offered:virgil_earp>cowboys | accepted:frank_mclaury>earps | accepted:wyatt_earp>cowboys
+breakable-truce,1,villain,13,11,6,0,0,offered:wyatt_earp>cowboys | accepted:billy_clanton>earps | accepted:frank_mclaury>earps | accepted:virgil_earp>cowboys | accepted:morgan_earp>cowboys | accepted:tom_mclaury>earps | accepted:billy_claiborne>earps | offered:wyatt_earp>villain
+breakable-truce,2,villain,17,8,3,0,3,
+breakable-truce,3,villain,16,6,4,0,6,offered:tom_mclaury>earps
+breakable-truce,4,villain,13,4,0,0,3,
