@@ -1,0 +1,64 @@
+---
+// SPDX-License-Identifier: LicenseRef-PolyForm-Noncommercial-1.0.0
+// Shots fired in each fight, one dot per fight, stacked where fights tie,
+// against the ~30 of the record.
+import { RECORD_SHOTS, median } from '../../lib/corral';
+import { before, after, N } from './data';
+
+const runs = [
+  { key: 'before', label: 'Before', cls: 'mark-before', fs: before },
+  { key: 'after', label: 'As the record says', cls: 'mark-after', fs: after },
+];
+
+const W = 640, left = 16, right = 16, top = 20, lane = 100, max = 35;
+const H = top + lane * runs.length + 34;
+const x = (v: number) => left + (v / max) * (W - left - right);
+const r = 5, step = 2 * r + 2;
+---
+<figure class="chart">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img"
+       aria-label="Shots fired in each of the 20 fights, before and after the opening was set from the record, against about thirty in 1881">
+    {[0, 5, 10, 15, 20, 25, 30, 35].map((t) => (
+      <g>
+        <line x1={x(t)} x2={x(t)} y1={top} y2={H - 30} class="grid" />
+        <text x={x(t)} y={H - 12} class="axis" text-anchor="middle">{t}</text>
+      </g>
+    ))}
+    <line x1={x(RECORD_SHOTS)} x2={x(RECORD_SHOTS)} y1={top - 6} y2={H - 30} class="record-line" />
+    <text x={x(RECORD_SHOTS) - 6} y={top + 6} class="annot" text-anchor="end">1881: about 30</text>
+    {runs.map((run, i) => {
+      const baseY = top + (i + 1) * lane - 14;
+      const seen = new Map<number, number>();
+      const med = median(run.fs.map((f) => f.shots));
+      return (
+        <g>
+          <text x={left} y={baseY - lane + 40} class="label">{run.label}, median {med}</text>
+          {run.fs.map((f) => {
+            const k = seen.get(f.shots) ?? 0;
+            seen.set(f.shots, k + 1);
+            return (
+              <circle cx={x(f.shots)} cy={baseY - k * step} r={r} class={run.cls}>
+                <title>{run.label}, seed {f.seed}: {f.shots} shots in {f.seconds} seconds</title>
+              </circle>
+            );
+          })}
+        </g>
+      );
+    })}
+  </svg>
+  <figcaption>
+    Shots fired in each of the {N} fights, one dot per fight. The record has about thirty in about
+    thirty seconds.
+  </figcaption>
+  <details>
+    <summary>Show the numbers</summary>
+    <table>
+      <thead><tr><th>Seed</th><th>Before: shots</th><th>Before: seconds</th><th>Record: shots</th><th>Record: seconds</th></tr></thead>
+      <tbody>
+        {before.map((f, i) => (
+          <tr><td>{f.seed}</td><td>{f.shots}</td><td>{f.seconds}</td><td>{after[i].shots}</td><td>{after[i].seconds}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </details>
+</figure>

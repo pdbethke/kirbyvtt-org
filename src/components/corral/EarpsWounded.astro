@@ -1,0 +1,68 @@
+---
+// SPDX-License-Identifier: LicenseRef-PolyForm-Noncommercial-1.0.0
+// How many of the four Earps were wounded in each fight: grouped bars, one
+// pair per count, with 1881's three marked.
+import { earpsWoundedCounts } from '../../lib/corral';
+import { before, after, N } from './data';
+
+const b = earpsWoundedCounts(before);
+const a = earpsWoundedCounts(after);
+const max = 20;
+
+const W = 640, H = 260, left = 40, right = 16, top = 24, bottom = 44;
+const band = (W - left - right) / 5;
+const bw = 26, gap = 2;
+const y = (v: number) => top + (1 - v / max) * (H - top - bottom);
+const base = y(0);
+const bar = (v: number) => {
+  // A bar whose data-end is rounded 4px and whose base sits square on the axis.
+  const h = base - y(v);
+  if (h <= 0) return '';
+  const r = Math.min(4, h);
+  return `M0 ${base} V${y(v) + r} q0 -${r} ${r} -${r} H${bw - r} q${r} 0 ${r} ${r} V${base} Z`;
+};
+---
+<figure class="chart">
+  <div class="chart-legend" aria-hidden="true">
+    <span><svg width="14" height="14"><rect x="1" y="1" width="12" height="12" rx="2" class="mark-before" /></svg> Before: guns in hand</span>
+    <span><svg width="14" height="14"><rect x="1" y="1" width="12" height="12" rx="2" class="mark-after" /></svg> As the record says</span>
+  </div>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img"
+       aria-label="Number of fights by how many of the four Earps were wounded, before and after the opening was set from the record; in 1881 three were wounded">
+    {[0, 5, 10, 15, 20].map((t) => (
+      <g>
+        <line x1={left} x2={W - right} y1={y(t)} y2={y(t)} class="grid" />
+        <text x={left - 8} y={y(t) + 4} class="axis" text-anchor="end">{t}</text>
+      </g>
+    ))}
+    <rect x={left + 3 * band + 4} y={top - 14} width={band - 8} height={base - top + 14} class="record-band" />
+    <text x={left + 3.5 * band} y={top - 2} class="annot" text-anchor="middle">1881</text>
+    {[0, 1, 2, 3, 4].map((k) => {
+      const cx = left + k * band + band / 2;
+      return (
+        <g>
+          <g transform={`translate(${cx - bw - gap / 2} 0)`}>
+            <path d={bar(b[k])} class="mark-before"><title>Before: {b[k]} of {N} fights with {k} Earps wounded</title></path>
+          </g>
+          <g transform={`translate(${cx + gap / 2} 0)`}>
+            <path d={bar(a[k])} class="mark-after"><title>As the record says: {a[k]} of {N} fights with {k} Earps wounded</title></path>
+          </g>
+          <text x={cx} y={H - bottom + 18} class="axis" text-anchor="middle">{k}</text>
+        </g>
+      );
+    })}
+    <text x={left + (W - left - right) / 2} y={H - 6} class="axis" text-anchor="middle">Earps wounded in the fight (of 4)</text>
+  </svg>
+  <figcaption>
+    Fights, out of {N}, by how many Earps were wounded. In 1881 it was three: Virgil, Morgan and Doc.
+  </figcaption>
+  <details>
+    <summary>Show the numbers</summary>
+    <table>
+      <thead><tr><th>Earps wounded</th><th>Before</th><th>As the record says</th></tr></thead>
+      <tbody>
+        {[0, 1, 2, 3, 4].map((k) => <tr><td>{k}</td><td>{b[k]}</td><td>{a[k]}</td></tr>)}
+      </tbody>
+    </table>
+  </details>
+</figure>

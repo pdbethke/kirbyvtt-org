@@ -237,3 +237,41 @@ main > article blockquote {
   padding-left: 0.9rem;
   margin-top: 1.1rem;
 }
+
+/* ---- charts (Mobius Box posts) --------------------------------------- */
+/* Two series: "before" (orange, hollow) and "after" (blue, filled), so a
+   mark's identity is never colour alone. Palette validated with the dataviz
+   validator against --paper in both modes; light orange is under 3:1, so
+   every chart ships a legend and a table view. */
+.chart {
+  --series-after: #257de0;
+  --series-before: #f47230;
+  margin: 2rem 0;
+}
+@media (prefers-color-scheme: dark) {
+  .chart { --series-after: #338ced; --series-before: #e76624; }
+}
+.chart svg[role="img"] { width: 100%; height: auto; display: block; }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .axis { fill: var(--ink-muted); font-size: 13px; }
+.chart .label { fill: var(--ink); font-size: 15px; }
+.chart .annot { fill: var(--ink-muted); font-size: 13px; font-style: italic; }
+.chart .link { stroke: var(--ink-muted); stroke-width: 2; opacity: 0.5; }
+.chart .mark-after { fill: var(--series-after); stroke: var(--paper); stroke-width: 2; }
+.chart .mark-before { fill: none; stroke: var(--series-before); stroke-width: 2.5; }
+.chart path.mark-before, .chart rect.mark-before { fill: var(--series-before); stroke: var(--paper); stroke-width: 2; }
+.chart .record-line { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.chart .record-band { fill: var(--paper-raised); }
+.chart circle:hover, .chart path:hover { stroke-width: 3.5; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 0.5rem; }
+.chart-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.chart-legend svg { overflow: visible; }
+.chart figcaption { font-size: 0.9rem; color: var(--ink-muted); margin-top: 0.5rem; }
+.chart details { font-size: 0.85rem; margin-top: 0.5rem; }
+.chart summary { cursor: pointer; color: var(--ink-muted); }
+main > article table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+main > article > table { margin: 1.5rem 0; }
+main > article > table th, main > article > table td { text-align: left; vertical-align: top; padding: 0.35rem 0.75rem 0.35rem 0; border-bottom: 1px solid var(--rule); }
+main > article > table td:not(:first-child), main > article > table th:not(:first-child) { white-space: nowrap; }
+.chart table { margin-top: 0.5rem; font-size: 0.85rem; }
+.chart th, .chart td { text-align: left; padding: 0.2rem 0.6rem 0.2rem 0; border-bottom: 1px solid var(--rule); }

@@ -1,0 +1,162 @@
+---
+title: "The O.K. Corral, as it was"
+description: "Two weeks of making Kirby's combat benchmark messy the way real gunfights were: lethal wounds, guns that have to be drawn, men who lose their nerve, horses that bolt, and an opening set from the 1881 testimony. Then we scored every fight against the record."
+pubDate: 2026-11-30
+draft: false
+---
+import EndedAsIn1881 from '../../components/corral/EndedAsIn1881.astro';
+import EarpsWounded from '../../components/corral/EarpsWounded.astro';
+import ShotsFired from '../../components/corral/ShotsFired.astro';
+
+{/* SPDX-License-Identifier: LicenseRef-PolyForm-Noncommercial-1.0.0 */}
+
+The [last post](/mobius-box/the-ok-corral/) was about getting the O.K. Corral to work at
+all: a Multiple Attack that was strictly better than shooting once, a pistol firing a die
+short, and cover that didn't change anyone's chance to be hit. Once that was fixed the fight
+ran, and it ran like a movie. Clean hits, men standing in the open trading shots, nobody
+running. Real gunfights weren't like that. They were short, confused and ugly, and the people
+in them behaved like people.
+
+So the goal changed. Make the fight messy, and make each man act like himself.
+
+Champions is no GURPS, but it's a remarkably coherent system, and that turned out to matter
+more than anything else. Nearly everything we needed was already in the books, as an optional
+rule, a characteristic or a Complication, and it all used the same handful of mechanics. It's
+also much easier to turn into an engine than GURPS, with all its supplements, or D&D. Almost
+nothing in this post is a house rule. Where I had to make a call, I say so.
+
+## Lethality
+
+Western Hero has a Gritty campaign style, and its advice is to turn on every lethality option
+the system has. So we did: Hit Locations, Wounding, Impairing and Disabling, Knockdown,
+Critical Hits and Bleeding (6E2 pp.110-120). They're flags on the rules template now, every
+one stated, so a superhero game can leave them off.
+
+Wounding is what makes a gunfight feel like one. Take BODY and you make an EGO Roll to keep
+acting, harder the worse the hit (6E2 p.110). Fail and you flinch, and lose your offense for
+that Phase. An arm hit costs OCV, a leg hit costs DCV. One ruling here: a head or vitals shot
+on an NPC isn't instant death. He makes a CON roll, then goes to the table.
+
+## Guns have to be somewhere
+
+Before this, a gun was just an attack on a man's list. Now every weapon has a grip: right
+hand, left hand, both, or holstered, and every fighter's grips are stated when the fight
+starts. A holstered gun isn't on the attack list. Drawing it is a Half Phase, or a Zero Phase
+with Fast Draw (6E1 p.76). Changing clips is a Full Phase (6E1 p.371), and a gun with plain
+Charges carries one clip, so it doesn't reload mid-fight. Doc Holliday's shotgun is two shots,
+then he drops it and draws his Colt.
+
+The engine also tracks who can see a weapon. A rifle is an obvious focus and anyone can see
+it. A hidden derringer isn't, and nobody gets to plan around a gun they can't see.
+
+## Nerve
+
+The engine had no way for anyone to run or give up. Now it does, and it's built from parts
+the book already had. PRE is bravery (6E1 p.47). Western Hero p.128 suggests a PRE Roll for
+someone facing overwhelming odds, to see whether he runs. At the start of his Phase, once his
+side is shaken (a third of it down), a man rolls PRE. If he fails, he runs if he can and
+surrenders if he can't.
+
+This is where personality comes in, and HERO already has the tool: Psychological
+Complications. A man with a fearless Complication never rolls. A cowardly one rolls at −3 or
+−5. Every wound is another −1, and being unarmed is −2. When a model is the one choosing, its
+page lists the same Complications under "What drives you", so the dice and the chooser are
+reading the same character.
+
+## Horses
+
+The Cowboys' horses were on the lot, so now they're in the fight too, built as riding horses.
+They're on a neutral side, and nobody targets them. A horse is cover until it bolts. It makes
+a PRE Roll each time it's shot at or a shot lands near it (Western Hero p.113), at −5 for
+being Timid. A standing bystander blocks a shot like a piece of furniture until he falls or
+runs.
+
+## The yardstick
+
+Then we needed a way to tell whether any of this was working. The record is fairly clear
+(the Spicer hearing and the coroner's inquest): about thirty shots in about thirty seconds.
+Billy Clanton and both McLaurys killed. Virgil Earp shot through the calf, Morgan across the
+back and shoulders, Doc grazed at the hip, and Wyatt untouched. Ike Clanton and Billy
+Claiborne ran.
+
+So every fight now gets scored against that, man by man. One rule stands over it: we never
+bend the rules to fit history. If the engine's answer differs from the book, that's a bug,
+and we fix it. If it's true to the book but differs from 1881, the answer is the character
+builds, the choices, or the fact that 1881 was one roll of the dice.
+
+The first reading, 20 fights with the doctrine (Kirby's rule-based tactics, more on that below) in every seat, was too clean: about
+10 shots in 17 seconds, and fewer than one Earp hit per fight. We went looking for where the
+engine departed from the book, and didn't find anywhere. What we found was the builds. The
+Earps' fastest men act first in the Segment, so Billy Clanton was usually hit before his
+first Phase. Frank and Tom McLaury spent a lot of their Phases moving to cover instead of
+shooting.
+
+## The opening, as the record has it
+
+That run started with every gun already in hand. The question was whether the Cowboys should
+open with guns drawn, or holding an action, waiting for the Earps. HERO has the Held Action
+for that (6E2 p.61), and a contested DEX Roll when two held actions go off at once (6E2 p.22).
+My ruling: only if they were expecting the Earps. According to the record, they weren't.
+
+So the fight now opens the way the testimony describes it. Billy Clanton's and Frank
+McLaury's Colts are holstered. Tom McLaury has no gun: Justice Spicer found credible evidence
+that he was unarmed, and none was found on his body. Wyatt's pistol is in his overcoat
+pocket. Virgil has Doc's cane in his gun hand. Doc has the shotgun out under his coat.
+Nobody is holding an action. The Cowboys' rifles stayed in their saddle scabbards that day,
+and the engine can't put a weapon on a horse yet, so for now they're out of the fight.
+
+The same 20 fights, run again with only the opening changed:
+
+<EndedAsIn1881 />
+
+Wyatt, Billy and Frank all moved toward 1881. Tom moved away, and it's the nerve rule doing
+exactly what it says. He's unarmed, so he rolls at −2, and in 16 of the 20 fights he ran. In
+1881 he didn't get the chance: Doc's shotgun found him first. In our fights, Doc's first
+barrel nearly always goes into Billy Clanton.
+
+<EarpsWounded />
+
+<ShotsFired />
+
+Only one of these charts moved the right way. With the guns holstered, the Earps were drawing
+anyway and the Cowboys weren't firing back. The median fight went down to 7 shots in 16
+seconds, and the Earps took less damage than before.
+
+## Who's choosing
+
+Something has to pick each man's action from the engine's menu, and we've used three things
+to do it. The charts above all use the doctrine, which is Kirby's own rule-based tactics:
+cheap, deterministic, and good for running 20 fights to measure the engine. The other two are
+language models, Claude Sonnet 5.5 and Claude Opus 5.5. A model gets the same page for every
+man on both sides: what he can see, what's in his hands, his wounds, and his Complications
+under "What drives you". Then it picks from the same menu. It can't do anything the engine
+doesn't offer.
+
+The two models each ran the same 5 fights, on the same engine, from the guns-in-hand opening.
+The Earps won all 5 every time, and the shooting was about as accurate either way: 49 hits
+in 68 shots with Sonnet, 42 in 57 with Opus. They differed in what each man chose to do.
+
+| | Sonnet 5.5 | Opus 5.5 |
+|---|---|---|
+| Earp shots at the unarmed men (Ike Clanton, Billy Claiborne) | 15 of 36 | 0 of 33 |
+| Fights where Wyatt's first shot went at Frank McLaury | 1 of 5 | 4 of 5 |
+| Earp actions that weren't a shot (Presence Attacks, disarms, talking) | 4 | 15 |
+
+Wyatt testified that he aimed at Frank first, because Frank had a reputation as a good shot
+and a dangerous man. Opus's Wyatt usually did the same. Sonnet's Wyatt usually shot Ike
+first, which isn't wrong in the heat of the moment, because Wyatt couldn't know Ike wasn't
+carrying a hidden gun. Opus's Earps also behaved more like lawmen who'd come to disarm men
+than like men who'd come to kill them. After this run we moved Kirby's dev seats to Opus.
+
+A day later, after nerve and horses went in, Opus ran 5 more fights. In those it matched 4 to
+6 of the 9 men's fates. In all 5, Wyatt opened with a Presence Attack on the whole Cowboy
+group, and when he did shoot, his first shot went at Frank all 5 times. No Earp shot at an
+unarmed man (0 of 39). Frank didn't fire a shot in any of the 5 fights. Every choice he got
+was whether to abort, and when he did abort, he dove or dodged.
+
+## What's left
+
+The rules aren't where the remaining gap is. In 1881, Billy Clanton and Frank McLaury kept
+shooting after they'd been hit, and that comes down to how they're built and how they choose,
+not to the book. Still to do: rifles riding in saddle scabbards, a leg wound halving
+Running, the Knockdown retreat, and the long-term table for Disabling wounds.

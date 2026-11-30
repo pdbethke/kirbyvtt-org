@@ -1,0 +1,62 @@
+---
+// SPDX-License-Identifier: LicenseRef-PolyForm-Noncommercial-1.0.0
+// Per man: in how many of the 20 fights he ended as he did in 1881, before
+// and after the opening was set from the record. Dumbbell: ring = before,
+// filled dot = record opening, so identity is never colour alone. The ring is
+// drawn on top and larger, so a man whose count did not change shows both.
+import { MEN, NAMES, RECORD, matchedPerMan } from '../../lib/corral';
+import { before, after, N } from './data';
+
+const b = matchedPerMan(before);
+const a = matchedPerMan(after);
+
+const W = 640, left = 150, right = 24, top = 28, row = 30;
+const H = top + row * MEN.length + 34;
+const x = (v: number) => left + (v / N) * (W - left - right);
+const ticks = [0, 5, 10, 15, 20];
+---
+<figure class="chart">
+  <div class="chart-legend" aria-hidden="true">
+    <span><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" class="mark-before" /></svg> Before: guns in hand</span>
+    <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" class="mark-after" /></svg> As the record says</span>
+  </div>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img"
+       aria-label="For each man, the number of the 20 fights in which he ended as he did in 1881, before and after the opening was set from the record">
+    {ticks.map((t) => (
+      <g>
+        <line x1={x(t)} x2={x(t)} y1={top - 8} y2={H - 30} class="grid" />
+        <text x={x(t)} y={H - 12} class="axis" text-anchor="middle">{t}</text>
+      </g>
+    ))}
+    {MEN.map((m, i) => {
+      const y = top + i * row + row / 2;
+      return (
+        <g>
+          <text x={left - 12} y={y + 4} class="label" text-anchor="end">{NAMES[m]}</text>
+          <line x1={x(b[m])} x2={x(a[m])} y1={y} y2={y} class="link" />
+          <circle cx={x(a[m])} cy={y} r="6" class="mark-after">
+            <title>{NAMES[m]}, as the record says: {a[m]} of {N} fights ended as in 1881 ({RECORD[m]})</title>
+          </circle>
+          <circle cx={x(b[m])} cy={y} r="8" class="mark-before">
+            <title>{NAMES[m]}, before: {b[m]} of {N} fights ended as in 1881 ({RECORD[m]})</title>
+          </circle>
+        </g>
+      );
+    })}
+  </svg>
+  <figcaption>
+    Fights, out of {N}, in which each man ended the way he did in 1881. Same 20 seeds, same
+    rule-based chooser; only the opening changed.
+  </figcaption>
+  <details>
+    <summary>Show the numbers</summary>
+    <table>
+      <thead><tr><th>Man</th><th>1881</th><th>Before</th><th>As the record says</th></tr></thead>
+      <tbody>
+        {MEN.map((m) => (
+          <tr><td>{NAMES[m]}</td><td>{RECORD[m]}</td><td>{b[m]} / {N}</td><td>{a[m]} / {N}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </details>
+</figure>
