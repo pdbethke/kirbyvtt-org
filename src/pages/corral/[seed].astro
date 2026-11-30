@@ -1,0 +1,60 @@
+---
+// SPDX-License-Identifier: LicenseRef-PolyForm-Noncommercial-1.0.0
+import '../../styles/site.css';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import FightTimeline from '../../components/corral/FightTimeline.astro';
+import { fights, meta } from '../../lib/fightdata';
+import { shortOf } from '../../lib/fightlog';
+
+export function getStaticPaths() {
+  return fights.map(({ seed }) => ({ params: { seed: String(seed) } }));
+}
+
+const seed = Number(Astro.params.seed);
+const { fight, file } = fights.find((f) => f.seed === seed)!;
+const others = fights.map((f) => f.seed);
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>O.K. Corral, fight {seed} — Kirby</title>
+    <meta name="description" content={`Fight ${seed} at the O.K. Corral, Segment by Segment: ${fight.shots.length} shots in ${fight.seconds} seconds.`} />
+  </head>
+  <body>
+    <SiteHeader />
+    <main>
+      <article class="fightlog">
+        <h1>O.K. Corral, fight {seed}</h1>
+        <p class="quiet">
+          <a href="/corral/">All five fights</a> ·
+          {others.map((s) => s === seed ? <> {s} </> : <> <a href={`/corral/${s}/`}>{s}</a> </>)}
+          · <a href={file}>raw events</a> · chosen by {meta.chooser}
+        </p>
+        <FightTimeline fight={fight} />
+        <p class="quiet">
+          Shaded lines are a choice and the reason given for it; the rest is what the engine did.
+          "needs 11-" means roll 11 or less on 3d6.
+        </p>
+        {fight.segments.filter((b) => b.lines.length).map((b) => (
+          <section>
+            <h3>Second {b.second}: Turn {b.turn}, Segment {b.segment}</h3>
+            {b.order.length > 0 && <p class="order">Acting, fastest first: {b.order.map(shortOf).join(', ')}</p>}
+            <ol>
+              {b.lines.map((l) => (
+                <li class={l.kind}>
+                  {l.text}
+                  {l.dice && <span class="dice">{l.dice}</span>}
+                  {l.reason && <span class="reason">“{l.reason}”</span>}
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
+      </article>
+    </main>
+    <SiteFooter />
+  </body>
+</html>

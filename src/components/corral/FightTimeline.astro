@@ -1,0 +1,70 @@
+---
+// SPDX-License-Identifier: LicenseRef-PolyForm-Noncommercial-1.0.0
+// One fight, second by second. A row per man: his line runs while he is in
+// the fight and ends with how he went out. A dot is a shot he fired, filled
+// if it hit, a ring if it missed; a bar across his row is a wound he took.
+import { MEN, WHO, nameOf, shortOf, type Fight } from '../../lib/fightlog';
+
+interface Props { fight: Fight }
+const { fight } = Astro.props;
+
+const N = Math.max(fight.seconds, 1);
+const W = 640, left = 96, right = 92, top = 24, row = 28;
+const H = top + row * MEN.length + 30;
+const x = (s: number) => left + ((s - 0.5) / N) * (W - left - right);
+const yOf = (id: string) => top + MEN.indexOf(id) * row + row / 2;
+const step = (W - left - right) / N;
+const ticks = Array.from({ length: N }, (_, i) => i + 1).filter((s) => N <= 12 || s % 2 === 1);
+
+const shotsAt = new Map<string, number>();
+const shots = fight.shots.map((s) => {
+  const key = `${s.shooter}:${s.second}`;
+  const k = shotsAt.get(key) ?? 0;
+  shotsAt.set(key, k + 1);
+  return { ...s, cx: x(s.second) + (k - 0.5) * Math.min(10, step / 3) * (k > 0 ? 1 : 0) };
+});
+const endOf = (id: string) => fight.ended[id]?.second ?? N;
+const labelOf = (id: string) => fight.ended[id]?.how ?? 'standing';
+---
+<figure class="chart">
+  <div class="chart-legend" aria-hidden="true">
+    <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" class="dot-earps" /></svg> Earp shot, hit</span>
+    <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" class="ring-earps" /></svg> missed</span>
+    <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" class="dot-cowboys" /></svg> Cowboy shot, hit</span>
+    <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" class="ring-cowboys" /></svg> missed</span>
+    <span><svg width="14" height="14"><rect x="5" y="1" width="4" height="12" class="wound-mark" /></svg> wounded</span>
+  </div>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img"
+       aria-label={`The fight second by second: ${fight.shots.length} shots over ${N} seconds`}>
+    {ticks.map((t) => (
+      <g>
+        <line x1={x(t)} x2={x(t)} y1={top - 6} y2={H - 26} class="grid" />
+        <text x={x(t)} y={H - 10} class="axis" text-anchor="middle">{t}</text>
+      </g>
+    ))}
+    {MEN.map((id) => (
+      <g>
+        <text x={left - 10} y={yOf(id) + 5} class="label" text-anchor="end">{shortOf(id)}</text>
+        <line x1={x(1) - step / 2} x2={x(endOf(id))} y1={yOf(id)} y2={yOf(id)} class="link" />
+        <text x={x(endOf(id)) + 10} y={yOf(id) + 5} class="axis">{labelOf(id)}</text>
+      </g>
+    ))}
+    {fight.wounds.map((w) => (
+      <rect x={x(w.second) - 2} y={yOf(w.who) - 11} width="4" height="22" class="wound-mark">
+        <title>Second {w.second}: {nameOf(w.who)} wounded by {nameOf(w.by)}, {w.location}, {w.body} BODY</title>
+      </rect>
+    ))}
+    {shots.map((s) => {
+      const side = WHO[s.shooter]?.side === 'Earps' ? 'earps' : 'cowboys';
+      return (
+        <circle cx={s.cx} cy={yOf(s.shooter)} r="6" class={s.hit ? `dot-${side}` : `ring-${side}`}>
+          <title>Second {s.second}: {nameOf(s.shooter)} at {nameOf(s.target)}, needed {s.needed}-, rolled {s.rolled}: {s.hit ? `hit${s.location ? `, ${s.location}` : ''}` : 'miss'}</title>
+        </circle>
+      );
+    })}
+  </svg>
+  <figcaption>
+    Second by second (a Segment is a second, 6E2 p.18). {fight.shots.length} shots in {N} seconds;
+    {fight.winner ? ` the ${fight.winner === 'earps' ? 'Earps' : fight.winner} won.` : ' undecided.'}
+  </figcaption>
+</figure>

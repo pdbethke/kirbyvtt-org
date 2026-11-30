@@ -138,7 +138,10 @@ test('no external subresources load, and only allow-listed hosts are ever linked
   // `<link rel="canonical">`) may point at github.com, pypi.org or the
   // site's own canonical domain; nothing else.
   const SUBRESOURCE_LOAD_ALLOW = [/^https:\/\/challenges\.cloudflare\.com\//i];
-  const REFERENCE_ALLOW = [/^https:\/\/github\.com\//i, /^https:\/\/pypi\.org\//i, /^https:\/\/kirbyvtt\.org\//i];
+  // herogames.com: the Corral pages link the publisher's Western Hero page
+  // (Peter, 2026-11-30), so readers buy the book rather than read it here.
+  const REFERENCE_ALLOW = [/^https:\/\/github\.com\//i, /^https:\/\/pypi\.org\//i, /^https:\/\/kirbyvtt\.org\//i,
+    /^https:\/\/www\.herogames\.com\//i];
   const offenders: string[] = [];
   for (const { path, html } of pageText()) {
     for (const { url, isLoad } of absoluteMarkupUrls(html)) {

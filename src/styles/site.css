@@ -275,3 +275,21 @@ main > article > table th, main > article > table td { text-align: left; vertica
 main > article > table td:not(:first-child), main > article > table th:not(:first-child) { white-space: nowrap; }
 .chart table { margin-top: 0.5rem; font-size: 0.85rem; }
 .chart th, .chart td { text-align: left; padding: 0.2rem 0.6rem 0.2rem 0; border-bottom: 1px solid var(--rule); }
+.chart .dot-earps { fill: var(--series-after); stroke: var(--paper); stroke-width: 1.5; }
+.chart .dot-cowboys { fill: var(--series-before); stroke: var(--paper); stroke-width: 1.5; }
+.chart .ring-earps { fill: var(--paper); stroke: var(--series-after); stroke-width: 2; }
+.chart .ring-cowboys { fill: var(--paper); stroke: var(--series-before); stroke-width: 2; }
+.chart .wound-mark { fill: var(--ink); opacity: 0.75; }
+.chart .expected { fill: var(--ink); stroke: var(--paper); stroke-width: 1.5; }
+
+/* ---- fight logs (/corral/) ------------------------------------------- */
+.fightlog section { margin-top: 1.5rem; }
+.fightlog h3 { font-size: 1rem; margin: 1.75rem 0 0.25rem; }
+.fightlog .order { font-size: 0.8rem; color: var(--ink-muted); margin: 0 0 0.5rem; }
+.fightlog ol { list-style: none; padding: 0; margin: 0; }
+.fightlog li { padding: 0.3rem 0 0.3rem 0.75rem; border-left: 3px solid var(--rule); margin: 0.15rem 0; font-size: 0.95rem; line-height: 1.5; }
+.fightlog li.decision { border-left-color: var(--ink-muted); background: var(--paper-raised); }
+.fightlog li.shot { border-left-color: var(--accent); }
+.fightlog li .dice { display: block; font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted); }
+.fightlog li .reason { display: block; font-style: italic; color: var(--ink-muted); font-size: 0.9rem; }
+.fightlog .quiet { font-size: 0.85rem; color: var(--ink-muted); }

@@ -1,0 +1,74 @@
+---
+// SPDX-License-Identifier: LicenseRef-PolyForm-Noncommercial-1.0.0
+import '../../styles/site.css';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import RollVsNeeded from '../../components/corral/RollVsNeeded.astro';
+import BellCurve from '../../components/corral/BellCurve.astro';
+import { fights, meta, RUN } from '../../lib/fightdata';
+import { MEN, nameOf } from '../../lib/fightlog';
+
+const shots = fights.flatMap(({ seed, fight }) => fight.shots.map((s) => ({ ...s, seed })));
+const rolls = fights.flatMap(({ fight }) => fight.rolls);
+const WESTERN_HERO = 'https://www.herogames.com/store/product/974-western-hero-rough-and-ready-roleplaying-pdfhd/';
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>O.K. Corral fight logs — Kirby</title>
+    <meta name="description" content="Five fights at the O.K. Corral, Segment by Segment: every roll, every wound, every nerve check, and every reason the model gave for what each man did." />
+  </head>
+  <body>
+    <SiteHeader />
+    <main>
+      <article class="fightlog">
+        <h1>The O.K. Corral, Segment by Segment</h1>
+        <p>
+          Five fights from the opening as the record has it, with {meta.chooser} choosing for
+          every man on both sides. Everything is here: each Segment's acting order, every 3d6 and
+          what it needed, every Hit Location and damage die, every Wounding, CON, Knockdown and
+          nerve roll, and the reason the model gave for each choice it made. The background is in{' '}
+          <a href="/mobius-box/the-corral-as-it-was/">The O.K. Corral, as it was</a>.
+        </p>
+        <p>
+          The men are built from the archetypes in{' '}
+          <a href={WESTERN_HERO}>Western Hero</a>, published by Hero Games. The logs show the
+          numbers the fight used, never the book's text; if you want the characters themselves,
+          buy the book.
+        </p>
+        <h2>The five fights</h2>
+        <table>
+          <thead><tr><th>Fight</th><th>Seconds</th><th>Shots</th><th>Hits</th><th>Killed</th><th>Ran</th></tr></thead>
+          <tbody>
+            {fights.map(({ seed, fight }) => (
+              <tr>
+                <td><a href={`/corral/${seed}/`}>Fight {seed}</a></td>
+                <td>{fight.seconds}</td>
+                <td>{fight.shots.length}</td>
+                <td>{fight.shots.filter((s) => s.hit).length}</td>
+                <td>{MEN.filter((m) => fight.ended[m]?.how === 'killed').map(nameOf).join(', ') || '—'}</td>
+                <td>{MEN.filter((m) => fight.ended[m]?.how === 'fled').map(nameOf).join(', ') || '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <h2>Every shot</h2>
+        <RollVsNeeded shots={shots} />
+        <h2>Every 3d6</h2>
+        <BellCurve rolls={rolls} />
+        <h2>The raw records</h2>
+        <p class="quiet">
+          One JSON object per engine event, exactly as the engine logged it, and one per decision
+          with the model's reason:
+          {fights.map(({ seed, file }) => <> <a href={file}>events-seed{seed}.jsonl</a>,</>)}
+          {' '}<a href={`/data/corral/${RUN}/decisions.jsonl`}>decisions.jsonl</a>,
+          {' '}<a href={`/data/corral/${RUN}/run.json`}>run.json</a>.
+          Engine: kirby-combat {meta.kirby_combat}; runner: kirby-ai {meta.kirby_ai}; run {meta.date}.
+        </p>
+      </article>
+    </main>
+    <SiteFooter />
+  </body>
+</html>

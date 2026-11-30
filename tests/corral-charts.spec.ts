@@ -7,7 +7,7 @@ const load = (name: string) =>
   fights(readFileSync(`src/data/corral/${name}.csv`, 'utf8'));
 
 // These are the numbers kirby-ai's scripts/corral_yardstick.py printed for
-// the same two CSVs (2026-11-29). The charts must read the files the same way.
+// the same two CSVs (2026-11-29), seconds corrected (see data.ts). The charts must read the files the same way.
 test('the chart reading matches the yardstick', () => {
   const before = load('before-doctrine');
   const after = load('record-opening-doctrine');
@@ -29,7 +29,8 @@ test('the chart reading matches the yardstick', () => {
 
   expect(median(before.map((f) => f.shots))).toBe(9.5);
   expect(median(after.map((f) => f.shots))).toBe(7);
-  expect(median(after.map((f) => f.seconds))).toBe(16);
+  expect(median(before.map((f) => f.seconds))).toBe(6);
+  expect(median(after.map((f) => f.seconds))).toBe(5);
 
   expect(earpsWoundedCounts(before)).toEqual([9, 8, 0, 3, 0]);
   expect(earpsWoundedCounts(after)).toEqual([16, 3, 1, 0, 0]);

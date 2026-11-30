@@ -1,0 +1,75 @@
+---
+// SPDX-License-Identifier: LicenseRef-PolyForm-Noncommercial-1.0.0
+// Every 3d6 roll in the published fights against what 3d6 should give.
+// Bars: how often each total came up. Dots: the count 3d6 predicts for that
+// many rolls (the 216 ways three dice fall). A fairness check anyone can do
+// by eye; kirby-dice's own fairness tests do it properly.
+import type { Roll3d6 } from '../../lib/fightlog';
+
+interface Props { rolls: Roll3d6[] }
+const { rolls } = Astro.props;
+
+const ways = new Map<number, number>();
+for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) for (let c = 1; c <= 6; c++) {
+  ways.set(a + b + c, (ways.get(a + b + c) ?? 0) + 1);
+}
+const totals = Array.from({ length: 16 }, (_, i) => i + 3);
+const seen = totals.map((t) => rolls.filter((r) => r.rolled === t).length);
+const expected = totals.map((t) => (rolls.length * (ways.get(t) ?? 0)) / 216);
+const kinds = [...new Set(rolls.map((r) => r.what))];
+const max = Math.max(...seen, ...expected);
+const ceil = Math.ceil(max / 5) * 5;
+
+const W = 640, H = 280, left = 40, right = 16, top = 16, bottom = 44;
+const band = (W - left - right) / totals.length;
+const bw = Math.min(26, band - 4);
+const y = (v: number) => top + (1 - v / ceil) * (H - top - bottom);
+const base = y(0);
+const bar = (v: number) => {
+  const h = base - y(v);
+  if (h <= 0) return '';
+  const r = Math.min(4, h);
+  return `M0 ${base} V${y(v) + r} q0 -${r} ${r} -${r} H${bw - r} q${r} 0 ${r} ${r} V${base} Z`;
+};
+const yticks = Array.from({ length: ceil / 5 + 1 }, (_, i) => i * 5).filter((_, i, a) => a.length <= 6 || i % 2 === 0);
+---
+<figure class="chart">
+  <div class="chart-legend" aria-hidden="true">
+    <span><svg width="14" height="14"><rect x="1" y="1" width="12" height="12" rx="2" class="mark-after" /></svg> Rolled ({rolls.length} rolls of 3d6)</span>
+    <span><svg width="14" height="14"><circle cx="7" cy="7" r="4" class="expected" /></svg> What 3d6 predicts</span>
+  </div>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img"
+       aria-label={`How often each 3d6 total came up in ${rolls.length} rolls, against what 3d6 predicts`}>
+    {yticks.map((t) => (
+      <g>
+        <line x1={left} x2={W - right} y1={y(t)} y2={y(t)} class="grid" />
+        <text x={left - 8} y={y(t) + 4} class="axis" text-anchor="end">{t}</text>
+      </g>
+    ))}
+    {totals.map((t, i) => {
+      const cx = left + i * band + band / 2;
+      return (
+        <g>
+          <g transform={`translate(${cx - bw / 2} 0)`}>
+            <path d={bar(seen[i])} class="mark-after"><title>{t}: rolled {seen[i]} times, 3d6 predicts {expected[i].toFixed(1)}</title></path>
+          </g>
+          <circle cx={cx} cy={y(expected[i])} r="4" class="expected"><title>{t}: 3d6 predicts {expected[i].toFixed(1)}</title></circle>
+          <text x={cx} y={H - bottom + 18} class="axis" text-anchor="middle">{t}</text>
+        </g>
+      );
+    })}
+    <text x={left + (W - left - right) / 2} y={H - 6} class="axis" text-anchor="middle">3d6 total</text>
+  </svg>
+  <figcaption>
+    Every 3d6 rolled in these fights: {kinds.join(', ')}. Damage dice aren't included.
+  </figcaption>
+  <details>
+    <summary>Show the numbers</summary>
+    <table>
+      <thead><tr><th>Total</th><th>Rolled</th><th>3d6 predicts</th></tr></thead>
+      <tbody>
+        {totals.map((t, i) => <tr><td>{t}</td><td>{seen[i]}</td><td>{expected[i].toFixed(1)}</td></tr>)}
+      </tbody>
+    </table>
+  </details>
+</figure>

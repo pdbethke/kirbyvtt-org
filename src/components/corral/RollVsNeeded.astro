@@ -1,0 +1,81 @@
+---
+// SPDX-License-Identifier: LicenseRef-PolyForm-Noncommercial-1.0.0
+// Every shot in the published fights: what the 3d6 came up (y) against the
+// most it could be to hit (x). On or under the diagonal is a hit; a 3 always
+// hits and an 18 always misses (6E2 p.37). One dot per shot, coloured by
+// side, stacked a little where two shots share a cell.
+import { WHO, nameOf, type Shot } from '../../lib/fightlog';
+
+interface Props { shots: (Shot & { seed: number })[] }
+const { shots } = Astro.props;
+
+const W = 640, H = 420, left = 48, right = 16, top = 16, bottom = 48;
+const lo = 3, hi = 18;
+const x = (v: number) => left + ((Math.min(hi, Math.max(lo, v)) - lo + 0.5) / (hi - lo + 1)) * (W - left - right);
+const y = (v: number) => top + (1 - (v - lo + 0.5) / (hi - lo + 1)) * (H - top - bottom);
+const cell = (W - left - right) / (hi - lo + 1);
+const ticks = [3, 6, 9, 12, 15, 18];
+
+const seen = new Map<string, number>();
+const dots = shots.map((s) => {
+  const key = `${Math.min(hi, Math.max(lo, s.needed))}:${s.rolled}`;
+  const k = seen.get(key) ?? 0;
+  seen.set(key, k + 1);
+  const dx = ((k % 3) - 1) * 8;
+  const dy = (Math.floor(k / 3)) * -8;
+  return { ...s, cx: x(s.needed) + dx, cy: y(s.rolled) + dy };
+});
+const earps = shots.filter((s) => WHO[s.shooter]?.side === 'Earps');
+const cowboys = shots.filter((s) => WHO[s.shooter]?.side === 'Cowboys');
+const sorted = shots.map((s) => s.needed).sort((a, b) => a - b);
+const mid = Math.floor(sorted.length / 2);
+const medianNeeded = sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+const hits = (xs: Shot[]) => xs.filter((s) => s.hit).length;
+// The hit region: every cell at or under the diagonal.
+const region = `M${x(lo) - cell / 2} ${y(lo) + cell / 2} L${x(hi) + cell / 2} ${y(lo) + cell / 2} L${x(hi) + cell / 2} ${y(hi) - cell / 2} Z`;
+---
+<figure class="chart">
+  <div class="chart-legend" aria-hidden="true">
+    <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" class="dot-earps" /></svg> Earps: {hits(earps)} hits in {earps.length} shots</span>
+    <span><svg width="14" height="14"><circle cx="7" cy="7" r="5" class="dot-cowboys" /></svg> Cowboys: {hits(cowboys)} hits in {cowboys.length} shots</span>
+  </div>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img"
+       aria-label="Every shot in the published fights: the 3d6 rolled against the most it could be to hit">
+    <path d={region} class="record-band" />
+    {ticks.map((t) => (
+      <g>
+        <line x1={x(t)} x2={x(t)} y1={top} y2={H - bottom} class="grid" />
+        <line x1={left} x2={W - right} y1={y(t)} y2={y(t)} class="grid" />
+        <text x={x(t)} y={H - bottom + 18} class="axis" text-anchor="middle">{t}</text>
+        <text x={left - 8} y={y(t) + 4} class="axis" text-anchor="end">{t}</text>
+      </g>
+    ))}
+    <line x1={x(lo) - cell / 2} y1={y(lo) + cell / 2} x2={x(hi) + cell / 2} y2={y(hi) - cell / 2} class="record-line" />
+    <text x={x(16)} y={y(5)} class="annot" text-anchor="middle">under the line: a hit</text>
+    {dots.map((d) => (
+      <circle cx={d.cx} cy={d.cy} r="5"
+              class={WHO[d.shooter]?.side === 'Earps' ? 'dot-earps' : 'dot-cowboys'}>
+        <title>Fight {d.seed}, second {d.second}: {nameOf(d.shooter)} at {nameOf(d.target)}, needed {d.needed}-, rolled {d.rolled}: {d.hit ? `hit${d.location ? `, ${d.location}` : ''}` : 'miss'}</title>
+      </circle>
+    ))}
+    <text x={left + (W - left - right) / 2} y={H - 8} class="axis" text-anchor="middle">Needed (11 + OCV − DCV): roll this or less</text>
+    <text x={14} y={top + (H - top - bottom) / 2} class="axis" text-anchor="middle"
+          transform={`rotate(-90 14 ${top + (H - top - bottom) / 2})`}>3d6 rolled</text>
+  </svg>
+  <figcaption>
+    Every shot fired, one dot each (a shotgun blast is one shot, however many it catches). The
+    shaded triangle is where a roll hits. The median shot needed {medianNeeded}- to hit.
+  </figcaption>
+  <details>
+    <summary>Show every shot</summary>
+    <table>
+      <thead><tr><th>Fight</th><th>Second</th><th>Shooter</th><th>Target</th><th>Needed</th><th>Rolled</th><th>Result</th></tr></thead>
+      <tbody>
+        {shots.map((s) => (
+          <tr><td>{s.seed}</td><td>{s.second}</td><td>{nameOf(s.shooter)}</td><td>{nameOf(s.target)}</td>
+            <td>{s.needed}-</td><td>{s.rolled}</td><td>{s.hit ? (s.location ?? 'hit') : 'miss'}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </details>
+</figure>

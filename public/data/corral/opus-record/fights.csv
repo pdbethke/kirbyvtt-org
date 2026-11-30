@@ -1,0 +1,6 @@
+seed,fight_shots,fight_seconds,fight_fates
+0,6,5,wyatt_earp:standing | virgil_earp:standing | morgan_earp:standing | doc_holliday:standing | billy_clanton:dying | frank_mclaury:dying | tom_mclaury:fled | ike_clanton:fled | billy_claiborne:fled | billy_clantons_horse:fled | frank_mclaurys_horse:fled
+1,19,13,wyatt_earp:standing | virgil_earp:standing | morgan_earp:standing | doc_holliday:standing | billy_clanton:knocked_out | frank_mclaury:knocked_out | tom_mclaury:fled | ike_clanton:fled | billy_claiborne:fled | billy_clantons_horse:fled | frank_mclaurys_horse:fled
+2,4,1,wyatt_earp:standing | virgil_earp:standing | morgan_earp:standing | doc_holliday:standing | billy_clanton:knocked_out | frank_mclaury:knocked_out | tom_mclaury:fled | ike_clanton:fled | billy_claiborne:fled | billy_clantons_horse:fled | frank_mclaurys_horse:fled
+3,6,5,wyatt_earp:standing | virgil_earp:standing | morgan_earp:standing | doc_holliday:standing | billy_clanton:dying | frank_mclaury:dying | tom_mclaury:fled | ike_clanton:fled | billy_claiborne:fled | billy_clantons_horse:standing | frank_mclaurys_horse:fled
+4,5,1,wyatt_earp:standing | virgil_earp:standing | morgan_earp:standing | doc_holliday:standing | billy_clanton:knocked_out | frank_mclaury:dead | tom_mclaury:fled | ike_clanton:fled | billy_claiborne:fled | billy_clantons_horse:fled | frank_mclaurys_horse:fled
