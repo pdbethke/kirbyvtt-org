@@ -39,7 +39,8 @@ test('the specialist pages render the write-up', async ({ page }) => {
   for (const url of ['/characters/the-specialist/', '/mobius-box/the-specialist/']) {
     await page.goto(url);
     await expect(page.locator('.writeup table').first()).toBeVisible();
-    await expect(page.locator('.writeup')).toContainText('314.5 points spent of 320');
+    await expect(page.locator('.writeup')).toContainText('250 points spent of 250 (250 Total Points, including 50 in Complications)');
+    await expect(page.locator('.writeup')).toContainText('Weaponmaster: +1d6 HKA: (only with swords)');
     await expect(page.locator('a[href="/data/characters/TheSpecialist.hdc"]')).toHaveCount(1);
   }
 });

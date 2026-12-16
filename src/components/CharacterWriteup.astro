@@ -6,10 +6,11 @@
 // the totals. Only for characters we own: the sheet is the character's own
 // numbers and words, never a book's.
 //
-// The totals are computed here from the sheet's own costs, against the base
-// points plus the complications taken (at most what the build allows). The
-// sheet's own unspent line is not used: it reports -69.5 for a build the cost
-// engine says has 5.5 left (a kirby-sheet defect, 2026-11-30).
+// Points spent are summed here from the sheet's own costs. The budget is the
+// sheet's 6E pool (`spendable_points`): Total Points, which already include
+// the Matching Complications, less any shortfall (6E1 p.30, p.269). The first
+// version added the Complications on top and called a 360-point build 250
+// (2026-12-01).
 
 interface Characteristic { name: string; value: number; cost: number; roll: string; notes: string }
 interface Entry { name: string; display: string; cost: number; active_cost: number; end: number }
@@ -18,7 +19,8 @@ interface Sheet {
   identity: { name: string };
   characteristics: Characteristic[];
   sections: Section[];
-  totals: { base_points: number; complication_points: number; complications_taken: number };
+  totals: { base_points: number; complication_points: number; complications_taken: number;
+            complications_shortfall: number; spendable_points: number };
 }
 interface Props { sheet: Sheet; download?: string }
 const { sheet, download } = Astro.props;
@@ -55,15 +57,15 @@ const charCost = sum(sheet.characteristics.map((c) => c.cost));
 const costs = Object.fromEntries(ORDER.map((n) => [n, sum(section(n).map((e) => e.cost))]));
 const spent = charCost + sum(Object.values(costs));
 const complications = section('complications');
-const taken = Math.min(sheet.totals.complications_taken, sheet.totals.complication_points);
-const budget = sheet.totals.base_points + taken;
+const t = sheet.totals;
 ---
 <section class="writeup">
   <header>
     <h2>{sheet.identity.name}</h2>
     <p class="quiet">
-      {pts(spent)} points spent of {pts(budget)} ({pts(sheet.totals.base_points)} base +
-      {' '}{pts(taken)} in Complications){download && <>{' · '}<a href={download}>download the .hdc</a></>}
+      {pts(spent)} points spent of {pts(t.spendable_points)} ({pts(t.base_points)} Total Points,
+      {' '}including {pts(t.complication_points)} in Complications{t.complications_shortfall
+        ? `, ${pts(t.complications_shortfall)} short` : ''}){download && <>{' · '}<a href={download}>download the .hdc</a></>}
     </p>
   </header>
 
