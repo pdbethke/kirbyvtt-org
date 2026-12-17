@@ -40,7 +40,7 @@ test('the specialist pages render the write-up', async ({ page }) => {
     await page.goto(url);
     await expect(page.locator('.writeup table').first()).toBeVisible();
     await expect(page.locator('.writeup')).toContainText('250 points spent of 250 (250 Total Points, including 50 in Complications)');
-    await expect(page.locator('.writeup')).toContainText('Weaponmaster: +1d6 HKA: (only with swords)');
+    await expect(page.locator('.writeup')).toContainText('Weaponmaster: +1d6 HKA: (only with the Monofilament Sabre)');
     await expect(page.locator('a[href="/data/characters/TheSpecialist.hdc"]')).toHaveCount(1);
   }
 });

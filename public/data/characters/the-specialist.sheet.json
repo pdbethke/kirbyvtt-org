@@ -347,7 +347,7 @@
           "name": "Weaponmaster: +1d6 HKA",
           "alias": "",
           "xmlid": "WEAPON_MASTER",
-          "display": "<i>Weaponmaster: +1d6 HKA:</i>   (only with swords)",
+          "display": "<i>Weaponmaster: +1d6 HKA:</i>   (only with the Monofilament Sabre)",
           "cost": 12.0,
           "cost_before_framework": 12.0,
           "active_cost": 12.0,
